@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Post — BlogSpace</title>
+  <meta name="description" content="Read the full blog post on BlogSpace."/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/blog-detail.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="loader-overlay" id="loaderOverlay"><div class="spinner"></div></div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand"><span class="brand-icon">✍️</span>BlogSpace</a>
+      <ul class="nav-links">
+        <li><a href="../index.html"       class="nav-link">Home</a></li>
+        <li><a href="dashboard.html"      class="nav-link nav-auth hidden">Dashboard</a></li>
+        <li><a href="create.html"         class="nav-link nav-auth hidden">Write</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="theme-toggle" title="Toggle theme">🌙</button>
+        <a href="login.html"    class="btn btn-outline btn-sm nav-guest">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm nav-guest">Get Started</a>
+        <div class="nav-auth hidden" style="display:flex;align-items:center;gap:10px;">
+          <a href="dashboard.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);">
+            <div class="avatar nav-user-avatar">U</div>
+            <span class="nav-user-name" style="font-weight:600;">User</span>
+          </a>
+          <button class="btn btn-outline btn-sm" data-logout>Logout</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html"  class="nav-link">🏠 Home</a>
+    <a href="dashboard.html" class="nav-link nav-auth hidden">📊 Dashboard</a>
+    <a href="create.html"    class="nav-link nav-auth hidden">✏️ Write</a>
+    <a href="login.html"     class="nav-link nav-guest">🔑 Login</a>
+    <a href="register.html"  class="nav-link nav-guest">🚀 Register</a>
+    <a href="#"              class="nav-link nav-auth hidden" data-logout>🚪 Logout</a>
+  </div>
+</nav>
+
+<!-- ══════════ READING PROGRESS BAR ══════════ -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<main class="blog-detail-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" id="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <span id="bcCategory">Blog</span>
+      <span>›</span>
+      <span id="bcTitle">Loading…</span>
+    </nav>
+
+    <!-- Loading skeleton -->
+    <div id="detailSkeleton" class="detail-skeleton">
+      <div class="skeleton-line skeleton-title"></div>
+      <div class="skeleton-line skeleton-meta"></div>
+      <div class="skeleton-cover"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line skeleton-short"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line skeleton-short"></div>
+    </div>
+
+    <!-- Article not found -->
+    <div id="detailNotFound" class="not-found" style="display:none">
+      <div class="not-found-emoji">📭</div>
+      <h2>Post Not Found</h2>
+      <p>This post may have been deleted or the link is invalid.</p>
+      <a href="../index.html" class="btn btn-primary">← Back to Home</a>
+    </div>
+
+    <!-- Article Layout -->
+    <div id="detailContent" class="detail-layout" style="display:none">
+
+      <!-- ── ARTICLE ── -->
+      <article class="detail-article">
+
+        <!-- Header -->
+        <header class="detail-header">
+          <div class="detail-category-wrap">
+            <span class="detail-category" id="detailCategory"></span>
+            <span class="detail-read-time" id="detailReadTime"></span>
+          </div>
+          <h1 class="detail-title" id="detailTitle"></h1>
+          <div class="detail-meta">
+            <div class="detail-author">
+              <div class="avatar detail-avatar" id="detailAvatar"></div>
+              <div>
+                <div class="detail-author-name" id="detailAuthorName"></div>
+                <div class="detail-date" id="detailDate"></div>
+              </div>
+            </div>
+            <div class="detail-actions-top">
+              <button class="action-btn" id="likeBtn" onclick="handleLike()">
+                <span id="likeIcon">🤍</span>
+                <span id="likeCount">0</span>
+              </button>
+              <button class="action-btn" onclick="sharePost()">🔗 Share</button>
+              <button class="action-btn" onclick="window.print()">🖨 Print</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Cover -->
+        <div class="detail-cover" id="detailCover"></div>
+
+        <!-- Tags -->
+        <div class="detail-tags" id="detailTags"></div>
+
+        <!-- Body -->
+        <div class="detail-body" id="detailBody"></div>
+
+        <!-- Bottom actions -->
+        <div class="detail-bottom-actions">
+          <div class="like-cta">
+            <button class="btn-like-big" id="likeBtnBig" onclick="handleLike()">
+              <span id="likeIconBig">🤍</span>
+              <span>Like this post</span>
+              <span class="like-count-big" id="likeCountBig">0</span>
+            </button>
+          </div>
+          <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn twitter" onclick="shareTwitter()">🐦 Twitter</button>
+            <button class="share-btn copy"    onclick="copyLink()">🔗 Copy Link</button>
+          </div>
+        </div>
+
+        <!-- Author Card -->
+        <div class="author-card" id="authorCard">
+          <div class="ac-avatar" id="acAvatar"></div>
+          <div class="ac-info">
+            <div class="ac-name" id="acName"></div>
+            <div class="ac-bio" id="acBio">Writer on BlogSpace</div>
+            <a href="#" class="ac-link" id="acPostsLink">View all posts →</a>
+          </div>
+        </div>
+
+        <!-- ── COMMENTS ── -->
+        <section class="comments-section" id="commentsSection">
+          <h3 class="comments-title">
+            💬 Comments <span id="commentCount" class="comment-count-badge">0</span>
+          </h3>
+
+          <!-- Comment Form -->
+          <div id="commentFormWrap" class="comment-form-wrap">
+            <form id="commentForm" onsubmit="submitComment(event)">
+              <div class="comment-input-row">
+                <div class="avatar avatar-sm" id="commentAvatar">?</div>
+                <div class="comment-input-wrap">
+                  <textarea id="commentInput" rows="3"
+                    placeholder="Share your thoughts…" required></textarea>
+                  <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="loginToComment" class="login-to-comment" style="display:none">
+            <p>🔒 <a href="login.html">Log in</a> to leave a comment.</p>
+          </div>
+
+          <!-- Comment List -->
+          <div id="commentsList" class="comments-list"></div>
+        </section>
+      </article>
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="detail-sidebar">
+
+        <!-- TOC -->
+        <div class="sidebar-card" id="tocCard">
+          <h4 class="sidebar-card-title">📋 Table of Contents</h4>
+          <nav id="toc" class="toc-nav"></nav>
+        </div>
+
+        <!-- Related Posts -->
+        <div class="sidebar-card">
+          <h4 class="sidebar-card-title">📚 Related Posts</h4>
+          <div id="relatedPosts" class="related-list"></div>
+        </div>
+
+        <!-- Sticky Share -->
+        <div class="sidebar-card">
+          <h4 class="sidebar-card-title">🔗 Share This Post</h4>
+          <div class="sidebar-share">
+            <button class="sidebar-share-btn" onclick="shareTwitter()">🐦 Twitter / X</button>
+            <button class="sidebar-share-btn" onclick="copyLink()">🔗 Copy Link</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="sidebar-card stats-card">
+          <div class="post-stat-item"><span>👁</span><strong id="sideViews">0</strong><span>views</span></div>
+          <div class="post-stat-item"><span>❤️</span><strong id="sideLikes">0</strong><span>likes</span></div>
+          <div class="post-stat-item"><span>💬</span><strong id="sideCmts">0</strong><span>comments</span></div>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;">
+      <span>© 2025 BlogSpace. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts: order matters! -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="../supabase/supabase-fallback.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/blog.js"></script>
+</body>
+</html>

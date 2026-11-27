@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — BlogSpace</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+
+<div class="loader-overlay" id="loaderOverlay"><div class="spinner"></div></div>
+
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <a href="../index.html" class="auth-left-logo">
+        <span class="brand-icon-lg">✍️</span>
+        BlogSpace
+      </a>
+      <span class="auth-left-visual">🚀</span>
+      <h2>Join Our Community</h2>
+      <p>Start your writing journey today and reach thousands of passionate readers worldwide.</p>
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">✍️</span>
+          <span>Write & publish unlimited blog posts</span>
+        </div>
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">🌍</span>
+          <span>Reach a global audience of readers</span>
+        </div>
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📈</span>
+          <span>Detailed analytics & engagement stats</span>
+        </div>
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">🎨</span>
+          <span>Beautiful, customizable blog themes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-container page-fade">
+
+      <!-- Mobile Logo -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px;">
+        <a href="../index.html" class="navbar-brand">
+          <span class="brand-icon">✍️</span> BlogSpace
+        </a>
+        <div style="margin-left:auto;">
+          <button class="theme-toggle" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="auth-form-header">
+        <h1>Create Account ✨</h1>
+        <p>Already have an account? <a href="login.html">Sign in here</a></p>
+      </div>
+
+      <!-- Social Auth -->
+      <div class="social-auth-buttons">
+        <button class="social-auth-btn" onclick="showToast('Google sign-up coming soon!','info')">
+          🔵 Google
+        </button>
+        <button class="social-auth-btn" onclick="showToast('GitHub sign-up coming soon!','info')">
+          🐙 GitHub
+        </button>
+      </div>
+
+      <div class="auth-divider">or register with email</div>
+
+      <!-- Register Form -->
+      <form id="registerForm" novalidate>
+
+        <!-- Name row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="regFirstName">First Name</label>
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" id="regFirstName" class="form-control"
+                placeholder="John" autocomplete="given-name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regLastName">Last Name</label>
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" id="regLastName" class="form-control"
+                placeholder="Doe" autocomplete="family-name" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label class="form-label" for="regUsername">Username</label>
+          <div class="input-group">
+            <span class="input-icon">@</span>
+            <input type="text" id="regUsername" class="form-control"
+              placeholder="johndoe" autocomplete="username" required />
+          </div>
+          <div id="usernameHint" style="font-size:.78rem;margin-top:.3rem;"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input type="email" id="regEmail" class="form-control"
+              placeholder="you@example.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password</label>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" class="form-control has-icon-right"
+              placeholder="Minimum 8 characters" autocomplete="new-password" required />
+            <span class="input-icon-right" data-toggle-pw="regPassword" title="Show/Hide" style="cursor:pointer;">👁️</span>
+          </div>
+          <!-- Strength meter -->
+          <div class="password-strength mt-8">
+            <div class="strength-bar-wrap">
+              <div id="strengthBar" style="height:4px;border-radius:2px;width:0;transition:width .4s,background .4s;"></div>
+            </div>
+            <span id="strengthLabel" style="font-size:.78rem;color:var(--text-muted);">Enter a password</span>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label" for="regConfirm">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="regConfirm" class="form-control"
+              placeholder="Re-enter your password" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="termsCheck" required />
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Error display -->
+        <div id="registerError" style="display:none;padding:10px 14px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:8px;margin-bottom:16px;font-size:.88rem;color:#ef4444;"></div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">
+          🚀 Create My Account
+        </button>
+      </form>
+
+      <p class="text-center mt-24" style="font-size:0.85rem;color:var(--text-muted);">
+        Free forever · No credit card required
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="../supabase/supabase-fallback.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/register.js"></script>
+</body>
+</html>

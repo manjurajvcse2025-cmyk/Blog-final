@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BlogSpace</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+
+<div class="loader-overlay" id="loaderOverlay"><div class="spinner"></div></div>
+
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <a href="../index.html" class="auth-left-logo">
+        <span class="brand-icon-lg">✍️</span>
+        BlogSpace
+      </a>
+      <span class="auth-left-visual">🔑</span>
+      <h2>Welcome Back!</h2>
+      <p>Log in to continue your writing journey and connect with your readers.</p>
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📝</span>
+          <span>Manage all your blog posts in one place</span>
+        </div>
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📊</span>
+          <span>Track performance and reader engagement</span>
+        </div>
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">💬</span>
+          <span>Engage with your community</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-container page-fade">
+
+      <!-- Mobile Logo -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px;">
+        <a href="../index.html" class="navbar-brand">
+          <span class="brand-icon">✍️</span> BlogSpace
+        </a>
+        <div style="margin-left:auto;">
+          <button class="theme-toggle" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="auth-form-header">
+        <h1>Sign In 👋</h1>
+        <p>Don't have an account? <a href="register.html">Create one for free</a></p>
+      </div>
+
+      <!-- Social Auth -->
+      <div class="social-auth-buttons">
+        <button class="social-auth-btn" onclick="demoLogin()">
+          🧪 Demo Login
+        </button>
+        <button class="social-auth-btn" onclick="showToast('GitHub auth coming soon!','info')">
+          🐙 GitHub
+        </button>
+      </div>
+
+      <div class="auth-divider">or sign in with email</div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <span class="form-error" id="emailError">Please enter a valid email.</span>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label class="form-label" for="password" style="margin:0;">Password</label>
+            <a href="#" style="font-size:0.85rem;" onclick="handleForgotPassword();return false;">Forgot password?</a>
+          </div>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control has-icon-right"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <span class="input-icon-right" data-toggle-pw="loginPassword" id="togglePassword" title="Show/Hide password">👁️</span>
+          </div>
+          <span class="form-error" id="passwordError">Password is required.</span>
+        </div>
+
+        <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="rememberMe" style="accent-color:var(--primary);width:16px;height:16px;" />
+          <label for="rememberMe" style="font-size:0.9rem;color:var(--text-muted);cursor:pointer;">
+            Remember me for 30 days
+          </label>
+        </div>
+
+        <div id="loginError" class="form-error show" style="display:none;padding:10px 14px;background:#fee2e2;border-radius:var(--radius-sm);margin-bottom:16px;"></div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          🚀 Sign In
+        </button>
+      </form>
+
+      <p class="text-center mt-24" style="font-size:0.85rem;color:var(--text-muted);">
+        By signing in, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="../supabase/supabase-fallback.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>
